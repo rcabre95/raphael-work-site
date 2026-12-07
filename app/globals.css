@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Tune the site from here.
+ *
+ * Raw values live on :root (light) and in the dark-mode media query.
+ * The @theme block below maps them to Tailwind utilities, e.g.
+ *   --color-fg      -> text-fg, border-fg, ...
+ *   --text-body     -> text-body
+ *   --container-measure -> max-w-measure
+ *
+ * Contrast targets (WCAG AA): fg and muted text >= 4.5:1 on bg,
+ * accent >= 4.5:1 on bg (it is used for link text).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light dark;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Palette: light */
+  --bg: #fbfbf9;        /* near-white, slightly warm */
+  --fg: #1a1a19;        /* near-black, ~16.8:1 on bg */
+  --muted: #5b5b57;     /* secondary text, ~6.6:1 on bg */
+  --rule: #e2e1dc;      /* hairlines and card borders (decorative) */
+  --surface: #f3f2ee;   /* card hover fill */
+  --accent: #2c5a78;    /* muted slate blue, ~7.1:1 on bg */
+
+  /* Layout */
+  --measure: 42.5rem;   /* ~680px prose width */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #141413;
+    --fg: #ecebe7;      /* ~15.5:1 on bg */
+    --muted: #a3a29c;   /* ~7.2:1 on bg */
+    --rule: #2f2f2c;
+    --surface: #1c1c1a;
+    --accent: #8fb6d1;  /* ~8.6:1 on bg */
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  /* Colors */
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+
+  /* Fonts (CSS variables injected by next/font in app/layout.tsx) */
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale */
+  --text-meta: 0.8125rem;              /* 13px: mono labels, tags, metadata */
+  --text-meta--line-height: 1.5;
+  --text-meta--letter-spacing: 0.02em;
+  --text-body: 1.0625rem;              /* 17px: prose */
+  --text-body--line-height: 1.7;
+  --text-lede: 1.25rem;                /* 20px: subline under the hero */
+  --text-lede--line-height: 1.55;
+  --text-h3: 1.1875rem;                /* 19px: card titles */
+  --text-h3--line-height: 1.4;
+  --text-h1: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.015em;
+
+  /* Layout */
+  --container-measure: var(--measure);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Visible, consistent focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Inline text link: underlined, accent-colored, subtle hover. */
+  .link {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+    transition: text-decoration-color 120ms ease;
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Small monospace label used for section headings and metadata. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: var(--text-meta--line-height);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
 }
