@@ -18,8 +18,8 @@ export const site = {
 
   social: {
     // TODO: replace placeholder hrefs with real profile URLs.
-    github: "https://github.com/your-handle",
-    linkedin: "https://www.linkedin.com/in/your-handle",
+    github: "https://github.com/rcabre95",
+    linkedin: "https://www.linkedin.com/in/raphael-cabrera",
   },
 
   actingSite: {
