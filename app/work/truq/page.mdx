@@ -6,7 +6,7 @@ export const metadata = caseStudyMetadata("truq");
 <CaseStudyHeader
   {...getWork("truq")}
   role="Founder, product owner, sole engineer"
-  timeline="TODO"
+  timeline="2026 - Present"
   stack={[
     "Next.js",
     "TypeScript",
@@ -22,52 +22,74 @@ export const metadata = caseStudyMetadata("truq");
 
 ## The problem
 
-TODO: What's broken about ordering at food trucks today, for vendors and for customers.
+Food trucks run on thin margins and small crews. Every order taken at the window is a person who isn't cooking, and plenty of owners don't want to pay a cashier just to take money. Meanwhile catering and private events, often a truck's biggest jobs, run on text threads, DMs, and spreadsheets.
 
-## Who it's for and what I learned talking to them
+Truq started as the ordering app I built for my own paleta cart. Customers scan a QR code, order and pay on their phone, and get a text when their food is ready. I turned it into a platform any mobile food vendor can run.
 
-TODO: Who the vendors are, how many I talked to, and the one or two findings that changed the plan.
+## Who it's for and what I learned
+
+Truq is for food trucks, carts, and caterers. I talked to owners in person and through food truck Facebook groups, and a few of those conversations changed what I built.
+
+**Order-ahead came out of a phone call.** A couple in Syracuse who have run trucks for over 11 years walked me through their routine. They look at tomorrow's pre-orders the night before so they can prep, and they want a phone number on every pre-order in case something runs out. Both went into the product: a per-outlet pre-order cutoff with a prep list, and a required phone number on scheduled orders.
+
+**Fees can kill a deal.** One owner liked the product and still passed, because a customer-facing fee would raise his prices in a neighborhood where he's already pricier than his competition. That's why vendors choose who pays the fee, and why early vendors get a founding deal with a year of no fees.
 
 <Callout label="Lesson">
-  TODO: Example callout. Replace with a lesson from vendor conversations, or move it to a key decision.
+Features are cheap, conversations are expensive. Group admins wouldn't let me post until they had seen the product, so my discovery questions went nowhere. I built three fictional demo businesses and started leading with the product instead.
 </Callout>
 
 ## My role
 
-TODO: What I owned as founder, product owner, and sole engineer, and how I split time between them.
+I'm the founder, product owner, and only engineer.
+
+- **Product:** ran discovery with vendors, owned the backlog, and made the pricing and policy calls.
+- **Engineering:** built the storefront, vendor dashboard, API, and infrastructure, working with AI coding agents in small, reviewed PRs with tests on every change.
+- **Launch and compliance:** registered the SMS program with the carriers (approved after four rejections, each with a different root cause) and ran the cutover to live payments.
 
 ## Key decisions
 
-TODO: One sentence framing the decisions below.
-
 ### Multi-tenancy
 
-TODO: How tenants are isolated, and why this model over the alternatives.
+Every vendor gets their own storefront subdomain, but printed QR codes don't point at it directly. They point at a short, permanent link that redirects to the vendor's current storefront. A vendor can rename their business and every sticker and magnet already out in the world keeps working.
 
 ### Payments
 
-TODO: Why Stripe Connect, which account type, and what it means for vendor onboarding and payouts.
+My pricing changed as I learned. I launched at 2% plus 27 cents per order, then moved to 3.5% capped at $3, so a big catering order never carries a giant fee. The fee is calculated after discounts, because charging a percentage on money the customer never paid felt predatory. Vendors decide whether they absorb the fee or pass it on. Some owners already pass card fees along, and others can't afford to raise prices.
 
 ### Ordering flow
 
-TODO: The QR-to-pickup flow, and what I optimized for.
+**The link rides the actionable message.** A customer gets at most two texts. "Order confirmed" has no link, it's just a heads-up. "Order ready" carries the link to their order. Their phone buzzes, they walk up, and nobody is sitting there refreshing a page.
 
-<Figure
-  src="/work/truq/placeholder.svg"
-  alt="Placeholder image: a gray rectangle labeled 'Screenshot placeholder'."
-  width={1360}
-  height={850}
-  caption="TODO: Replace with a screenshot of the ordering flow."
-/>
+**Default to food now.** Most people scanning a QR code at a truck are hungry right now. Ordering for right now is the main path, and scheduling for later is an option instead of a hurdle.
+
+### AI menu import
+
+Entering a full menu by hand is tedious, and it was slowing down onboarding. Now a vendor uploads screenshots or a PDF, and Claude returns the whole menu in one pass: categories, items, prices, and modifier groups with their options, all in a structured schema. The vendor checks everything on a review screen before it goes live.
+
+The hard part wasn't reading the menu. It was turning real menus into a clean data model:
+
+- A heading like "TACOS $13" over a list of meats becomes one product with a required choice, not ten separate products.
+- Add-ons like "+$2" become paid options on the item, never products of their own.
+- "Add cheese to any taco" gets copied onto every product it applies to, with a warning so the vendor knows.
+
+I kept the model on a short leash. It copies prices exactly as printed and my code does the math. It never writes a description the menu doesn't have. When it has to guess, like a selection limit the menu doesn't state or a base price for an item that only lists sizes, it flags the guess for the vendor instead of hiding it. Nothing publishes without a person looking at it, because a wrong price on a live menu costs a vendor real money.
+
+Known gaps: choices nested inside other choices get flattened and flagged, and orders like "2 asada + 1 pollo" land as a note for the vendor to fix in the editor.
 
 ## What I cut and why
 
-TODO: Features I deliberately left out of v1, and the reasoning.
+**A native app.** Vendors need order alerts they can't miss. After testing on real devices, I went with a browser-based kitchen mode for a mounted tablet, installable as a web app, instead of building and maintaining native apps.
+
+**Custom domains until someone asks.** I scoped how vendors could run Truq on their own domain, then stopped. The core product was done, so I set a rule: no more building on speculation. Custom domains get built the first time a vendor asks.
 
 ## Where it stands
 
-TODO: Current status: vendors live, usage, what's working and what isn't.
+Truq has been live in production since August 2026, processing real card payments and sending order texts. My own paleta cart is the first business on it. There are no outside vendors yet, and getting them is my focus right now.
+
+What's built: QR ordering with guest checkout, catering and events, order-ahead, promotions, sales reports, a tablet kitchen mode, Square menu import, Apple Pay and Google Pay, and full English and Spanish support.
 
 ## What I'd do next
 
-TODO: The next two or three things, in order, and why.
+- Land 5 to 10 vendors before summer 2027, starting with a small paid ad test to find the first few.
+- Sync orders into Square, so Truq orders show up on the hardware vendors already own.
+- Offer event minimum guarantees (the host covers any sales shortfall), run by hand with real vendors before I build it.
