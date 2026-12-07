@@ -1,6 +1,6 @@
 import NextImage, { type ImageProps as NextImageProps } from "next/image";
 
-type ImageProps = Omit<NextImageProps, "alt"> & {
+export type ImageProps = Omit<NextImageProps, "alt"> & {
   /**
    * Required. Describe what the image shows for someone who can't see it.
    * Pass an empty string only for purely decorative images, and say so with
@@ -12,11 +12,19 @@ type ImageProps = Omit<NextImageProps, "alt"> & {
 
 /**
  * Use this instead of next/image directly so alt text is always considered.
+ *
+ * TypeScript enforces `alt` in .tsx files, but props written in MDX are not
+ * type-checked, so this also checks at render time: a missing alt, or an empty
+ * alt without `decorative`, throws and fails the static build.
  */
 export function Image({ alt, decorative = false, ...props }: ImageProps) {
-  if (process.env.NODE_ENV !== "production" && alt.trim() === "" && !decorative) {
-    console.warn(
-      `Image ${String(props.src)} has empty alt text. Add a description, or set decorative if it conveys nothing.`,
+  const src = typeof props.src === "string" ? props.src : "(imported image)";
+  if (typeof alt !== "string") {
+    throw new Error(`Image ${src} is missing alt text.`);
+  }
+  if (alt.trim() === "" && !decorative) {
+    throw new Error(
+      `Image ${src} has empty alt text. Describe the image, or pass decorative if it conveys nothing.`,
     );
   }
   return <NextImage alt={decorative ? "" : alt} {...props} />;

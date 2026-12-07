@@ -1,0 +1,73 @@
+import { getWork } from "@/lib/work";
+import { caseStudyMetadata } from "@/lib/metadata";
+
+export const metadata = caseStudyMetadata("truq");
+
+<CaseStudyHeader
+  {...getWork("truq")}
+  role="Founder, product owner, sole engineer"
+  timeline="TODO"
+  stack={[
+    "Next.js",
+    "TypeScript",
+    "Fastify",
+    "Prisma",
+    "PostgreSQL (Neon)",
+    "Clerk",
+    "Stripe Connect",
+    "Cloudflare",
+  ]}
+  links={[{ label: "gotruq.com", href: "https://gotruq.com" }]}
+/>
+
+## The problem
+
+TODO: What's broken about ordering at food trucks today, for vendors and for customers.
+
+## Who it's for and what I learned talking to them
+
+TODO: Who the vendors are, how many I talked to, and the one or two findings that changed the plan.
+
+<Callout label="Lesson">
+  TODO: Example callout. Replace with a lesson from vendor conversations, or move it to a key decision.
+</Callout>
+
+## My role
+
+TODO: What I owned as founder, product owner, and sole engineer, and how I split time between them.
+
+## Key decisions
+
+TODO: One sentence framing the decisions below.
+
+### Multi-tenancy
+
+TODO: How tenants are isolated, and why this model over the alternatives.
+
+### Payments
+
+TODO: Why Stripe Connect, which account type, and what it means for vendor onboarding and payouts.
+
+### Ordering flow
+
+TODO: The QR-to-pickup flow, and what I optimized for.
+
+<Figure
+  src="/work/truq/placeholder.svg"
+  alt="Placeholder image: a gray rectangle labeled 'Screenshot placeholder'."
+  width={1360}
+  height={850}
+  caption="TODO: Replace with a screenshot of the ordering flow."
+/>
+
+## What I cut and why
+
+TODO: Features I deliberately left out of v1, and the reasoning.
+
+## Where it stands
+
+TODO: Current status: vendors live, usage, what's working and what isn't.
+
+## What I'd do next
+
+TODO: The next two or three things, in order, and why.

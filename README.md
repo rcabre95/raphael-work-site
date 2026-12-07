@@ -22,6 +22,17 @@ npm run lint
 | Favicon (placeholder) | `app/icon.svg` |
 | Resume (placeholder) | `public/resume.pdf` |
 
+## Adding a case study
+
+1. Add an entry to `selectedWork` in `lib/work.ts` (slug, title, summary, tags, status). This drives the home page card, the case study header, and the page metadata.
+2. Create `app/work/<slug>/page.mdx`, using `app/work/truq/page.mdx` as the template:
+   - `export const metadata = caseStudyMetadata("<slug>")`
+   - `<CaseStudyHeader {...getWork("<slug>")} role=… timeline=… stack={[…]} links={[…]} />` renders the page's only `<h1>`.
+   - Start sections at `##`; use `###` beneath them.
+3. `<Callout label="…">` and `<Figure src alt width height caption>` work in any case study without an import. Put images in `public/work/<slug>/`.
+
+Prose styles for MDX are in `mdx-components.tsx`.
+
 ## Images
 
 Use `components/image.tsx` instead of `next/image`. `alt` is required; for a purely decorative image pass `alt=""` with `decorative`.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { type WorkItem, workStatusLabel } from "@/lib/work";
+import { type WorkItem, workHref, workStatusLabel } from "@/lib/work";
 
 export function WorkCard({ item }: { item: WorkItem }) {
   return (
@@ -8,7 +8,7 @@ export function WorkCard({ item }: { item: WorkItem }) {
         <h3 className="text-h3 font-medium">
           {/* The stretched ::after makes the whole card clickable while keeping one link in the a11y tree. */}
           <Link
-            href={item.href}
+            href={workHref(item.slug)}
             className="underline-offset-4 decoration-1 group-hover:underline after:absolute after:inset-0 after:content-['']"
           >
             {item.title}
