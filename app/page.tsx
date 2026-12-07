@@ -20,7 +20,7 @@ export default function Home() {
         </h2>
         <ul className="mt-6 space-y-4">
           {selectedWork.map((item) => (
-            <li key={item.href}>
+            <li key={item.slug}>
               <WorkCard item={item} />
             </li>
           ))}

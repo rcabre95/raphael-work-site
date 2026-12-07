@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { baseOpenGraph } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -29,12 +30,11 @@ export const metadata: Metadata = {
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
   openGraph: {
+    ...baseOpenGraph,
     type: "website",
     url: "/",
-    siteName: site.name,
     title: site.name,
     description: site.description,
-    locale: site.locale,
   },
   twitter: {
     card: "summary",
